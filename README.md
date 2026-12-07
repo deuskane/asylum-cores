@@ -89,6 +89,7 @@
 | asylum               | component            | timer                | [2.0.3](asylum/component/timer/timer_v2_0_3.core)                                                    | [url](https://github.com/deuskane/asylum-component-timer/tree/asylum-component-timer-2.0.3) |  Timer|
 | asylum               | component            | timer                | [3.0.0](asylum/component/timer/timer_v3_0_0.core)                                                    | [url](https://github.com/deuskane/asylum-component-timer/tree/asylum-component-timer-3.0.0) |  Timer|
 | asylum               | component            | timer                | [4.0.0](asylum/component/timer/timer_v4_0_0.core)                                                    | [url](https://github.com/deuskane/asylum-component-timer/tree/asylum-component-timer-4.0.0) |  Timer|
+| asylum               | component            | timer                | [4.1.0](asylum/component/timer/timer_v4_1_0.core)                                                    | [url](https://github.com/deuskane/asylum-component-timer/tree/asylum-component-timer-4.1.0) |  Timer|
 ## debug
 | Vendor               | Library              | Name                 | Version                                                                                              | URL                  | Description |
 | ---                  | ---                  | ---                  | ---                                                                                                  | ---                  | --- |
