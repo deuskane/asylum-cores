@@ -279,7 +279,7 @@ targets:
   # chosen at run time (TESTS_LIST, empty : build and elaboration only).
   # Reference configuration basic (12 probes, 32 samples, 10 pre-trigger
   # samples, 16-bit timestamp, changes only, extraction clock slower) :
-  # sim_basic (build only) and one sim_basic_<test> target per scenario
+  # _sim_basic (build only) and one sim_basic_<test> target per scenario
   # (frozen does not apply : 16-bit timestamp with changes only). The
   # other configurations have one sim_<configuration>_<test> target per
   # scenario that applies to them (a custom list : --TESTS_LIST on any
@@ -287,9 +287,9 @@ targets:
   # FuseSoC replaces the parameters list of an inherited target.
   # Generated.
   #---------------------------------------
-  sim_basic: &sim_hwla
+  _sim_basic: &sim_hwla
     << : *default
-    description     : Simulation of hwla (basic) with the UVVM AXI-Stream BFM - build only (scenarios of TESTS_LIST)
+    description     : Simulation of hwla (basic) with the UVVM AXI-Stream BFM - build only (elaboration, no check), leading _ keeps it out of the CI and of nonreg_sim (scenarios of TESTS_LIST)
     filesets_append :
       - sim_basic
     toplevel        : tb_hwla
@@ -1638,5 +1638,5 @@ provider  :
   user    : deuskane
   repo    : asylum-debug-hwla
   version : asylum-debug-HWLA-3.1.1
- #version : f3dbc61a0d87bd4d7be97f4f175822ee703cfcc1
+ #version : c88c6f8d62779ba0fc623508f134c57bcb2588b1
 #<PROVIDER_END>
