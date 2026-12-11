@@ -358,15 +358,15 @@ targets:
   #---------------------------------------
   # tb_jtag : compiled once per configuration, scenarios chosen at run
   # time (TESTS_LIST, empty : build and elaboration only). Reference
-  # configuration (5-bit IR, TRST, TDRs of 8 (in), 12 (out) and 16 (in/out) bits) : sim_jtag (build only) and one
+  # configuration (5-bit IR, TRST, TDRs of 8 (in), 12 (out) and 16 (in/out) bits) : _sim_jtag (build only) and one
   # sim_jtag_<test> target per scenario ; configuration ir8 (8-bit IR, no TRST, TDRs of 1 (in), 33 (out) and 5 (in/out) bits)
   # : one sim_jtag_ir8_<test> target per scenario. Each target repeats the generics of its
   # configuration : FuseSoC replaces the parameters list of an inherited
   # target. Generated.
   #---------------------------------------
-  sim_jtag: &sim_jtag
+  _sim_jtag: &sim_jtag
     << : *default
-    description     : Simulation of jtag_tap and the TDRs (5-bit IR, TRST, TDRs of 8 (in), 12 (out) and 16 (in/out) bits) - build only (scenarios of TESTS_LIST)
+    description     : Simulation of jtag_tap and the TDRs (5-bit IR, TRST, TDRs of 8 (in), 12 (out) and 16 (in/out) bits) - build only (elaboration, no check), leading _ keeps it out of the CI and of nonreg_sim (scenarios of TESTS_LIST)
     filesets_append :
       - sim_jtag
     toplevel        : tb_jtag
@@ -733,15 +733,15 @@ targets:
   # tb_jtag_axis : compiled once per configuration, scenarios chosen at
   # run time (TESTS_LIST, empty : build and elaboration only). Reference
   # configuration (8-bit words, TX and RX, FIFOs of 4 words, clk 10 ns,
-  # TCK 100 ns unrelated to clk) : sim_axis (build only) and one
+  # TCK 100 ns unrelated to clk) : _sim_axis (build only) and one
   # sim_axis_<test> target per scenario ; the other configurations
   # (tx_only, rx_only, fast_tck, sync_tck) : one sim_axis_<config>_<test>
   # target per scenario of their directions. Each target repeats the
   # generics of its configuration. Generated.
   #---------------------------------------
-  sim_axis: &sim_axis
+  _sim_axis: &sim_axis
     << : *default
-    description     : Simulation of jtag_axis (8-bit words, TX and RX, FIFOs of 4 words, clk 10 ns, TCK 100 ns) - build only (scenarios of TESTS_LIST)
+    description     : Simulation of jtag_axis (8-bit words, TX and RX, FIFOs of 4 words, clk 10 ns, TCK 100 ns) - build only (elaboration, no check), leading _ keeps it out of the CI and of nonreg_sim (scenarios of TESTS_LIST)
     filesets_append :
       - sim_axis
     toplevel        : tb_jtag_axis
@@ -2108,13 +2108,13 @@ targets:
 
   #---------------------------------------
   # tb_pad_mux : reference configuration (3 functions on 4 pads, the use
-  # of PicoSoC) : sim_pad_mux (build only) and one sim_pad_mux_<test>
+  # of PicoSoC) : _sim_pad_mux (build only) and one sim_pad_mux_<test>
   # target per scenario ; configuration 5x2 (5 functions on 2 pads) : one
   # sim_pad_mux_5x2_<test> target per scenario. Generated.
   #---------------------------------------
-  sim_pad_mux: &sim_pad_mux
+  _sim_pad_mux: &sim_pad_mux
     << : *default
-    description     : Simulation of jtag_pad_mux (3 functions on 4 pads) - build only (scenarios of TESTS_LIST)
+    description     : Simulation of jtag_pad_mux (3 functions on 4 pads) - build only (elaboration, no check), leading _ keeps it out of the CI and of nonreg_sim (scenarios of TESTS_LIST)
     filesets_append :
       - sim_pad_mux
     toplevel        : tb_pad_mux
@@ -2196,12 +2196,12 @@ targets:
       - NB_PAD=2
 
   #---------------------------------------
-  # tb_bitbang : jtag_bitbang has no generic : sim_bitbang (build only) and
+  # tb_bitbang : jtag_bitbang has no generic : _sim_bitbang (build only) and
   # one sim_bitbang_<test> target per scenario. Generated.
   #---------------------------------------
-  sim_bitbang: &sim_bitbang
+  _sim_bitbang: &sim_bitbang
     << : *default
-    description     : Simulation of jtag_bitbang with jtag_tap and a TDR - build only (scenarios of TESTS_LIST)
+    description     : Simulation of jtag_bitbang with jtag_tap and a TDR - build only (elaboration, no check), leading _ keeps it out of the CI and of nonreg_sim (scenarios of TESTS_LIST)
     filesets_append :
       - sim_bitbang
     toplevel        : tb_bitbang
@@ -2494,5 +2494,5 @@ provider  :
   user    : deuskane
   repo    : asylum-debug-jtag
   version : asylum-debug-jtag-1.3.1
- #version : f372f4f24746e442f5d840fdcc5dbd00be654fe1
+ #version : 22f44e9e92622b7a8df03451f0b0727ceb71f36f
 #<PROVIDER_END>
