@@ -230,7 +230,7 @@ targets:
   # (TESTS_LIST, empty : build and elaboration only).
   # One target sim_<config>_<test> per scenario of each configuration
   # (each run starts from reset, a failure is isolated) :
-  # * cyclic (reference, every scenario applies but pop_empty) : sim_cyclic
+  # * cyclic (reference, every scenario applies but pop_empty) : _sim_cyclic
   #   (build only, base of every target) and sim_cyclic_<test>
   # * basic (OVERWRITE = 0) and overwrite (OVERWRITE = 1) : sim_basic_<test>
   #   and sim_overwrite_<test>, every scenario but cyclic
@@ -239,9 +239,9 @@ targets:
   # Each target repeats the generics of its configuration : FuseSoC
   # replaces the parameters list of an inherited target.
   #---------------------------------------
-  sim_cyclic: &sim_cyclic
+  _sim_cyclic: &sim_cyclic
     << : *default
-    description     : Simulation of stack (UVVM), OVERWRITE = 1, CYCLIC_PTR = true - build only (scenarios of TESTS_LIST)
+    description     : Simulation of stack (UVVM), OVERWRITE = 1, CYCLIC_PTR = true - build only (elaboration, no check), leading _ keeps it out of the CI and of nonreg_sim (scenarios of TESTS_LIST)
     filesets_append :
       - files_sim
     toplevel        : tb_stack
@@ -750,5 +750,5 @@ provider  :
   user    : deuskane
   repo    : asylum-component-stack
   version : asylum-component-stack-1.3.1
- #version : 71d73169f8109a97f5d66a089bd0d4f4868985d1
+ #version : 54893d7f0ef1c5ec05dee839c8c29843baf3cab2
 #<PROVIDER_END>
