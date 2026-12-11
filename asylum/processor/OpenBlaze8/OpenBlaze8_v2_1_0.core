@@ -538,14 +538,14 @@ targets:
   # REGFILE_SYNC_READ) with the ROM of every test program (pbcc_gen),
   # programs chosen at run time (TESTS_LIST, empty : build and elaboration
   # only).
-  # Reference configuration core : sim_core (build only) and one
+  # Reference configuration core : _sim_core (build only) and one
   # sim_core_<program> target per program ; the other configurations run
   # every program. Each target repeats the generics of its configuration :
   # FuseSoC replaces the parameters list of an inherited target.
   #---------------------------------------
-  sim_core : &sim_core
+  _sim_core : &sim_core
     << : *default
-    description     : Simulation of OpenBlaze8 in lock-step with kcpsm3, KCPSM3 timing (asynchronous register file) - build only (programs of TESTS_LIST)
+    description     : Simulation of OpenBlaze8 in lock-step with kcpsm3, KCPSM3 timing (asynchronous register file) - build only (elaboration, no check), leading _ keeps it out of the CI and of nonreg_sim (programs of TESTS_LIST)
     toplevel        : tb_OpenBlaze8
     default_tool    : ghdl
     filesets_append :
@@ -1141,5 +1141,5 @@ provider  :
   user    : deuskane
   repo    : asylum-processor-OpenBlaze8
   version : asylum-processor-OpenBlaze8-2.1.0
- #version : ace0ec8cca89f45951f72184d614f0f87b475536
+ #version : 5f9eeabfa46e07ac0415b1c474fb266806aec9cd
 #<PROVIDER_END>
