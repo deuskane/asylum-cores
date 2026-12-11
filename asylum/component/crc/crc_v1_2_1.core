@@ -269,14 +269,14 @@ targets:
   # the catalogue in sim/crc/tb_crc_pkg.vhd) and the scenarios
   # (TESTS_LIST, empty : build and elaboration only) are chosen at run
   # time. Reference configuration CRC-16/X-25 (REFLECT_IN, REFLECT_OUT,
-  # XOR_OUT, init 0xFFFF) : sim_crc16_x25 (build only). Every
+  # XOR_OUT, init 0xFFFF) : _sim_crc16_x25 (build only). Every
   # configuration has one sim_<crc>_<test> target per scenario (a custom
   # list : --TESTS_LIST=... on any of them). Each target repeats CFG :
   # FuseSoC replaces the parameters list of an inherited target.
   #---------------------------------------
-  sim_crc16_x25: &sim_crc
+  _sim_crc16_x25: &sim_crc
     << : *default
-    description     : Simulation of sbi_crc (UVVM) - CRC-16/X-25 (poly 0x1021, init 0xFFFF, REFLECT_IN/OUT, XOR_OUT 0xFFFF) - build only (scenarios of TESTS_LIST)
+    description     : Simulation of sbi_crc (UVVM) - CRC-16/X-25 (poly 0x1021, init 0xFFFF, REFLECT_IN/OUT, XOR_OUT 0xFFFF) - build only (elaboration, no check), leading _ keeps it out of the CI and of nonreg_sim (scenarios of TESTS_LIST)
     filesets_append :
       - sim
     toplevel        : tb_crc
@@ -1110,5 +1110,5 @@ provider  :
   user    : deuskane
   repo    : asylum-component-crc
   version : asylum-component-crc-1.2.1
- #version : aace5cae048bb139e576b9f3341c0b016455e81d
+ #version : 3f5bb05a9265c971ffa2a66b1a5efa5e32b82f75
 #<PROVIDER_END>
