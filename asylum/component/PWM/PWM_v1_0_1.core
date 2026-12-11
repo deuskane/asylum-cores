@@ -158,7 +158,7 @@ targets:
   #---------------------------------------
   lint_ghdl_synth_default : &lint_ghdl_synth
     << : *lint_ghdl
-    description     : Synthesis check of sbi_PWM_wrapper, default generics (also the generics of sim_pwm)
+    description     : Synthesis check of sbi_PWM_wrapper, default generics (also the generics of _sim_pwm)
     tools :
       ghdl :
         run_options     : ["--no-run"]
@@ -191,7 +191,7 @@ targets:
   #---------------------------------------
   syn_default : &syn
     << : *lint_ghdl
-    description     : Synthesis (Artix-7, sky130) of sbi_PWM_wrapper, default generics (also the generics of sim_pwm)
+    description     : Synthesis (Artix-7, sky130) of sbi_PWM_wrapper, default generics (also the generics of _sim_pwm)
     filesets_append : [syn, syn_yosys]
     tools :
       ghdl :
@@ -221,7 +221,7 @@ targets:
   # (STATIC_PRESCALER_RATIO, USER_DEFINE_PRESCALER, PRESCALER_RATIO),
   # scenarios chosen at run time (TESTS_LIST, empty : build and
   # elaboration only). Reference configuration : default generics of
-  # sbi_PWM : sim_pwm (build only) and one sim_pwm_<test> target per
+  # sbi_PWM : _sim_pwm (build only) and one sim_pwm_<test> target per
   # scenario. The other configurations also have one target per
   # scenario : sim_pwm_fixed_prescaler_<test> (every scenario but
   # update_prescaler) and sim_pwm_static_prescaler_<test>. Each target
@@ -229,10 +229,10 @@ targets:
   # parameters list of an inherited target.
   #---------------------------------------
   #---------------------------------------
-  sim_pwm: &sim_pwm
+  _sim_pwm: &sim_pwm
   #---------------------------------------
     << : *default
-    description     : Simulation of sbi_PWM (UVVM) - build only (scenarios of TESTS_LIST)
+    description     : Simulation of sbi_PWM (UVVM) - build only (elaboration, no check), leading _ keeps it out of the CI and of nonreg_sim (scenarios of TESTS_LIST)
     filesets_append :
       - sim_common
       - sim_pwm
@@ -706,14 +706,14 @@ targets:
 
   #---------------------------------------
   # tb_pwm_core (sim/pwm_core) : pwm_core alone, one configuration
-  # (4-bit prescaler, 12-bit counter) : sim_pwm_core (build only) and one
+  # (4-bit prescaler, 12-bit counter) : _sim_pwm_core (build only) and one
   # sim_pwm_core_<test> target per scenario
   #---------------------------------------
   #---------------------------------------
-  sim_pwm_core: &sim_pwm_core
+  _sim_pwm_core: &sim_pwm_core
   #---------------------------------------
     << : *default
-    description     : Simulation of pwm_core alone (UVVM), 4-bit prescaler, 12-bit counter - build only (scenarios of TESTS_LIST)
+    description     : Simulation of pwm_core alone (UVVM), 4-bit prescaler, 12-bit counter - build only (elaboration, no check), leading _ keeps it out of the CI and of nonreg_sim (scenarios of TESTS_LIST)
     filesets_append :
       - sim_common
       - sim_pwm_core
@@ -845,5 +845,5 @@ provider  :
   user    : deuskane
   repo    : asylum-component-pwm
   version : asylum-component-PWM-1.0.1
- #version : 946c515d676dbd64b2d0e17c77ca085c2dfc6c2a
+ #version : 938836d7882da7420c6d7ced793f94407ed10ba4
 #<PROVIDER_END>
