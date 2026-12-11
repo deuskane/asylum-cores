@@ -215,12 +215,12 @@ targets:
   #---------------------------------------
   # tb_timer (sim/timer) : sbi_timer has no generic, a single
   # configuration compiled once, scenarios chosen at run time (TESTS_LIST,
-  # empty : build and elaboration only) : sim_timer (build only) and one
+  # empty : build and elaboration only) : _sim_timer (build only) and one
   # sim_timer_<test> target per scenario.
   #---------------------------------------
-  sim_timer: &sim_timer
+  _sim_timer: &sim_timer
     << : *default
-    description     : Simulation of sbi_timer (UVVM) - build only (scenarios of TESTS_LIST)
+    description     : Simulation of sbi_timer (UVVM) - build only (elaboration, no check), leading _ keeps it out of the CI and of nonreg_sim (scenarios of TESTS_LIST)
     filesets_append :
       - files_sim
     toplevel        : tb_timer
@@ -384,5 +384,5 @@ provider  :
   user    : deuskane
   repo    : asylum-component-timer
   version : asylum-component-timer-4.1.0
- #version : 5e4485ce1dd8ff43b588011fbc9812bd58a19581
+ #version : 0896654dd6a90f68250681a6bc10111dda63ca84
 #<PROVIDER_END>
