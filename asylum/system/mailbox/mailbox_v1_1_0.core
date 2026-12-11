@@ -227,15 +227,15 @@ targets:
   # depths, BLOCKING_READ, BLOCKING_WRITE), scenarios chosen at run time
   # (TESTS_LIST, empty : build and elaboration only).
   # Reference configuration : FIFO depths 4/4/4/4 (PicoSoC) :
-  # sim_mailbox_4_4 (build only) and one sim_mailbox_4_4_<test> target
+  # _sim_mailbox_4_4 (build only) and one sim_mailbox_4_4_<test> target
   # per scenario ; the other configurations run the whole list. Each
   # target repeats the generics of its configuration : FuseSoC replaces
   # the parameters list of an inherited target.
   #---------------------------------------
-  sim_mailbox_4_4: &sim_mailbox
+  _sim_mailbox_4_4: &sim_mailbox
   #---------------------------------------
     << : *default
-    description     : Simulation of sbi_mailbox (UVVM) - FIFO0 TX 4 / RX 4, FIFO1 TX 4 / RX 4 (PicoSoC configuration), build only (scenarios of TESTS_LIST)
+    description     : Simulation of sbi_mailbox (UVVM) - FIFO0 TX 4 / RX 4, FIFO1 TX 4 / RX 4 (PicoSoC configuration) - build only (elaboration, no check), leading _ keeps it out of the CI and of nonreg_sim (scenarios of TESTS_LIST)
     filesets_append :
       - sim
     toplevel        : tb_mailbox
@@ -473,5 +473,5 @@ provider  :
   user    : deuskane
   repo    : asylum-system-mailbox
   version : asylum-system-mailbox-1.1.0
- #version : 610110b161c232bca9aa553debf519177c8f1ca7
+ #version : 746d0484cd30c1a4049ecffd51423fafa78ae62d
 #<PROVIDER_END>
