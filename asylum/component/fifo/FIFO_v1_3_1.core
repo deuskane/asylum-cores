@@ -292,15 +292,15 @@ targets:
   # SYNC_READ) and scenarios (TESTS_LIST, empty : build and elaboration
   # only) chosen at run time.
   # Reference configuration DEPTH 8, synchronous RAM read :
-  # sim_fifo_depth8_read_sync (build only) and one
+  # _sim_fifo_depth8_read_sync (build only) and one
   # sim_fifo_depth8_read_sync_<test> target per scenario ; every other
   # configuration also has one sim_<config>_<test> target per scenario
   # (generated). Each target repeats the generics of its configuration :
   # FuseSoC replaces the parameters list of an inherited target.
   #---------------------------------------
-  sim_fifo_depth8_read_sync: &sim_fifo
+  _sim_fifo_depth8_read_sync: &sim_fifo
     << : *default
-    description     : Simulation of fifo_sync (UVVM), DEPTH 8, synchronous RAM read - build only (scenarios of TESTS_LIST)
+    description     : Simulation of fifo_sync (UVVM), DEPTH 8, synchronous RAM read - build only (elaboration, no check), leading _ keeps it out of the CI and of nonreg_sim (scenarios of TESTS_LIST)
     filesets_append :
       - sim_fifo_sync
     toplevel        : tb_fifo_sync
@@ -704,14 +704,14 @@ targets:
   # periods (S_CLK_PERIOD write side, M_CLK_PERIOD read side, ns) and
   # scenarios (TESTS_LIST) chosen at run time.
   # Reference configuration DEPTH 8, write clock 10 ns, read clock 13 ns
-  # (unrelated) : sim_fifo_async_depth8 (build only) and one
+  # (unrelated) : _sim_fifo_async_depth8 (build only) and one
   # sim_fifo_async_depth8_<test> target per scenario ; every other
   # configuration also has one sim_<config>_<test> target per scenario.
   # Generated.
   #---------------------------------------
-  sim_fifo_async_depth8: &sim_fifo_async
+  _sim_fifo_async_depth8: &sim_fifo_async
     << : *default
-    description     : Simulation of fifo_async (UVVM), DEPTH 8, write clock 10 ns, read clock 13 ns - build only (scenarios of TESTS_LIST)
+    description     : Simulation of fifo_async (UVVM), DEPTH 8, write clock 10 ns, read clock 13 ns - build only (elaboration, no check), leading _ keeps it out of the CI and of nonreg_sim (scenarios of TESTS_LIST)
     filesets_append :
       - sim_fifo_async
     toplevel        : tb_fifo_async
@@ -1338,5 +1338,5 @@ provider  :
   user    : deuskane
   repo    : asylum-component-fifo
   version : asylum-component-fifo-1.3.1
- #version : 0ef8c224ce324f6b04b211f21939d886736e4cf6
+ #version : 540cd1bc0f3db57d700864c0b266fa25304bf9fe
 #<PROVIDER_END>
