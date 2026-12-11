@@ -169,15 +169,15 @@ targets:
   # tb_spinlock (sim/spinlock) : compiled once per configuration
   # (OWNER_ID), scenarios chosen at run time (TESTS_LIST, empty : build
   # and elaboration only). Reference configuration OWNER_ID = false
-  # (test-and-set on read) : sim_spinlock (build only) and one
+  # (test-and-set on read) : _sim_spinlock (build only) and one
   # sim_spinlock_<test> target per scenario ; sim_spinlock_owner
   # (OWNER_ID = true) runs the whole list. Each target repeats the
   # generics of its configuration : FuseSoC replaces the parameters list
   # of an inherited target.
   #---------------------------------------
-  sim_spinlock: &sim_spinlock
+  _sim_spinlock: &sim_spinlock
     << : *default
-    description     : Simulation of sbi_spinlock (UVVM) - test-and-set on read (OWNER_ID = false) - build only (scenarios of TESTS_LIST)
+    description     : Simulation of sbi_spinlock (UVVM) - test-and-set on read (OWNER_ID = false) - build only (elaboration, no check), leading _ keeps it out of the CI and of nonreg_sim (scenarios of TESTS_LIST)
     filesets_append :
       - sim
     toplevel        : tb_spinlock
@@ -288,5 +288,5 @@ provider  :
   user    : deuskane
   repo    : asylum-system-spinlock
   version : asylum-system-spinlock-1.0.2
- #version : 4e4def844dad65bbb2b37f0926dc5c6e2bb8f5aa
+ #version : ae6c9512c4c22decde854f6bb104288b58731933
 #<PROVIDER_END>
