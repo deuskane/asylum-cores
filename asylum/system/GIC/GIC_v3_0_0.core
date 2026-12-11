@@ -252,15 +252,15 @@ targets:
   # tb_GIC : compiled once per configuration (NB_LINES, SYNC_MASK),
   # scenarios chosen at run time (TESTS_LIST, empty : build and
   # elaboration only).
-  # Reference configuration 8_sync : sim_gic_8_sync (build only) and one
+  # Reference configuration 8_sync : _sim_gic_8_sync (build only) and one
   # sim_gic_8_sync_<test> target per scenario ; the other configurations
   # run the whole list. Each target repeats the generics of its
   # configuration : FuseSoC replaces the parameters list of an inherited
   # target.
   #---------------------------------------
-  sim_gic_8_sync: &sim_gic
+  _sim_gic_8_sync: &sim_gic
     << : *default
-    description     : Simulation of sbi_GIC with VIP - 8 lines, synchronizer on every line - build only (scenarios of TESTS_LIST)
+    description     : Simulation of sbi_GIC with VIP - 8 lines, synchronizer on every line - build only (elaboration, no check), leading _ keeps it out of the CI and of nonreg_sim (scenarios of TESTS_LIST)
     filesets_append :
       - sim
     toplevel        : tb_GIC
@@ -426,12 +426,12 @@ targets:
 
   #---------------------------------------
   # it_ctrl : compiled once, scenarios chosen at run time (TESTS_LIST),
-  # empty list : build and elaboration only ;
+  # empty list : build and elaboration only (_sim_it_ctrl) ;
   # one sim_it_ctrl_<test> target per scenario
   #---------------------------------------
-  sim_it_ctrl: &sim_it_ctrl
+  _sim_it_ctrl: &sim_it_ctrl
     << : *default
-    description     : Simulation of it_ctrl - build only (scenarios of TESTS_LIST)
+    description     : Simulation of it_ctrl - build only (elaboration, no check), leading _ keeps it out of the CI and of nonreg_sim (scenarios of TESTS_LIST)
     filesets_append :
       - sim_it_ctrl
     toplevel        : tb_it_ctrl
@@ -513,5 +513,5 @@ provider  :
   user    : deuskane
   repo    : asylum-system-gic
   version : asylum-system-GIC-3.0.0
- #version : 509461c7ffec32bff287a2694b9deebf7221cd43
+ #version : 4811bab5203983ef375332c17ba4b6a3ea1e3203
 #<PROVIDER_END>
