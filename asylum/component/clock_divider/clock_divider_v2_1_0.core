@@ -210,17 +210,17 @@ targets:
   # tb_clock_divider (sim/clock_divider) : compiled once per configuration
   # (RATIO, ALGO_50), scenarios chosen at run time (TESTS_LIST, empty :
   # build and elaboration only). Reference configuration 50% duty cycle,
-  # RATIO 5 (odd ratio : rising and falling edge registers) : sim_duty50_ratio5
+  # RATIO 5 (odd ratio : rising and falling edge registers) : _sim_duty50_ratio5
   # (build only) and one sim_duty50_ratio5_<test> target per scenario ;
   # every other configuration (pulse and 50%, RATIO 1 to 8, 24 and 25)
   # runs the whole list. Each target repeats the generics of its
   # configuration : FuseSoC replaces the parameters list of an inherited
   # target.
   #---------------------------------------
-  sim_duty50_ratio5: &sim
+  _sim_duty50_ratio5: &sim
   #---------------------------------------
     << : *default
-    description     : Simulation of clock_divider (UVVM), 50% duty cycle, RATIO 5 - build only (scenarios of TESTS_LIST)
+    description     : Simulation of clock_divider (UVVM), 50% duty cycle, RATIO 5 - build only (elaboration, no check), leading _ keeps it out of the CI and of nonreg_sim (scenarios of TESTS_LIST)
     filesets_append :
       - files_sim
     toplevel        : tb_clock_divider
@@ -536,5 +536,5 @@ provider  :
   user    : deuskane
   repo    : asylum-component-clock_divider
   version : asylum-component-clock_divider-2.1.0
- #version : c49e7f1b1c074152ed5e86bb1c23c6ee8e731f57
+ #version : e2e90a76118c0959fa507caf4cdb64eb717e54c1
 #<PROVIDER_END>
