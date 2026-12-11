@@ -54,5 +54,5 @@ provider  :
   user    : deuskane
   repo    : asylum-target-techmap
   version : asylum-target-techmap-1.0.0
- #version : 4f9fe50cfb2590781d12da3c06f7225c797aa6c5
+ #version : f12252b421cb2a89ec52f00bef033094351d1526
 #<PROVIDER_END>

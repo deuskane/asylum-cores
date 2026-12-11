@@ -209,12 +209,12 @@ targets:
   #---------------------------------------
   # tb_techmap : one configuration (every generic combination of the I/O
   # buffers is instantiated), scenarios chosen at run time (TESTS_LIST,
-  # empty : build and elaboration only) : sim_techmap (build only) and
+  # empty : build and elaboration only) : _sim_techmap (build only) and
   # one sim_techmap_<test> target per scenario (one per cell).
   #---------------------------------------
-  sim_techmap: &sim_techmap
+  _sim_techmap: &sim_techmap
     << : *default
-    description     : Self-checking UVVM testbench of the generic cells - build only (scenarios of TESTS_LIST)
+    description     : Self-checking UVVM testbench of the generic cells - build only (elaboration, no check), leading _ keeps it out of the CI and of nonreg_sim (scenarios of TESTS_LIST)
     toplevel        : tb_techmap
     filesets_append :
       - sim_uvvm
@@ -364,5 +364,5 @@ provider  :
   user    : deuskane
   repo    : asylum-target-techmap
   version : asylum-target-generic-1.1.6
- #version : 4f9fe50cfb2590781d12da3c06f7225c797aa6c5
+ #version : f12252b421cb2a89ec52f00bef033094351d1526
 #<PROVIDER_END>
