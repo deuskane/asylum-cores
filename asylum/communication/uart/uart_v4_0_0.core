@@ -396,15 +396,15 @@ targets:
   # tb_UART (sim/basic) : compiled once per configuration
   # (RX_PARITY_ERROR), scenarios chosen at run time (TESTS_LIST, empty :
   # build and elaboration only). Reference configuration "keep" :
-  # sim_basic (build only) and one sim_basic_<test> target per scenario ;
+  # _sim_basic (build only) and one sim_basic_<test> target per scenario ;
   # sim_rx_parity_drop and sim_rx_parity_halt run the whole list. Each
   # target repeats the generics of its configuration : FuseSoC replaces
   # the parameters list of an inherited target.
   #---------------------------------------
-  sim_basic: &sim_basic
+  _sim_basic: &sim_basic
   #---------------------------------------
     << : *default
-    description     : Simulation of sbi_UART (UVVM) - build only (scenarios of TESTS_LIST)
+    description     : Simulation of sbi_UART (UVVM) - build only (elaboration, no check), leading _ keeps it out of the CI and of nonreg_sim (scenarios of TESTS_LIST)
     filesets_append :
       - sim_basic
     toplevel        : tb_UART
@@ -776,15 +776,15 @@ targets:
   #---------------------------------------
   # tb_uart_core (sim/core) : compiled once per configuration (TX_ENABLE,
   # RX_ENABLE), scenarios chosen at run time (TESTS_LIST, empty : build and
-  # elaboration only). Reference configuration TX and RX : sim_core (build
+  # elaboration only). Reference configuration TX and RX : _sim_core (build
   # only) and one sim_core_<test> target per scenario ; sim_core_tx_only,
   # sim_core_rx_only and sim_core_disabled run the scenarios of their
   # configuration. Each target repeats the generics of its configuration.
   #---------------------------------------
-  sim_core: &sim_core
+  _sim_core: &sim_core
   #---------------------------------------
     << : *default
-    description     : Simulation of uart_core (UVVM) - build only (scenarios of TESTS_LIST)
+    description     : Simulation of uart_core (UVVM) - build only (elaboration, no check), leading _ keeps it out of the CI and of nonreg_sim (scenarios of TESTS_LIST)
     filesets_append :
       - sim_core
     toplevel        : tb_uart_core
@@ -995,5 +995,5 @@ provider  :
   user    : deuskane
   repo    : asylum-communication-uart
   version : asylum-communication-uart-4.0.0
- #version : b640ca77a3c8866a57fa3b043cf941ea76dead6a
+ #version : b14f7d3337fdad85f8e004dc2d9f34c64972538e
 #<PROVIDER_END>
