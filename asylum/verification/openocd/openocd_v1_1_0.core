@@ -82,5 +82,5 @@ provider  :
   user    : deuskane
   repo    : asylum-verification-uvvm
   version : asylum-verification-openocd-1.1.0
- #version : b4ae03bd1a17a2bc496f7c248c7cff396f99b855
+ #version : ae381606db62576ee510aa223f9315bdbc2affee
 #<PROVIDER_END>

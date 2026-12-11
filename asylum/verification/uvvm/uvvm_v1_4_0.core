@@ -151,12 +151,12 @@ targets:
 
   #---------------------------------------
   # tb_apb : compiled once, scenarios chosen at run time (TESTS_LIST,
-  # empty : build and elaboration only). sim_apb (build only) and one
+  # empty : build and elaboration only). _sim_apb (build only) and one
   # sim_apb_<test> target per scenario. Generated.
   #---------------------------------------
-  sim_apb: &sim_apb
+  _sim_apb: &sim_apb
     << : *default
-    description     : Simulation of apb_bfm_pkg against an APB slave model - build only (scenarios of TESTS_LIST)
+    description     : Simulation of apb_bfm_pkg against an APB slave model - build only (elaboration, no check), leading _ keeps it out of the CI and of nonreg_sim (scenarios of TESTS_LIST)
     filesets_append :
       - sim_apb
     toplevel        : tb_apb
@@ -225,16 +225,16 @@ targets:
   # tb_jtag : compiled once, scenarios chosen at run time (TESTS_LIST,
   # empty : build and elaboration only), TAP model and BFM configuration
   # from the generics. Reference configuration (5-bit IR, 40-bit user data
-  # register, TCK 100 ns) : sim_jtag (build only) and one sim_jtag_<test>
+  # register, TCK 100 ns) : _sim_jtag (build only) and one sim_jtag_<test>
   # target per scenario ; sim_jtag_ir8 (8-bit IR, 7-bit user data register,
   # TCK 30 ns) runs every scenario. Chain of 3 TAPs (MODEL chain) :
-  # sim_jtag_chain (build only) and one sim_jtag_chain_<test> target per
+  # _sim_jtag_chain (build only) and one sim_jtag_chain_<test> target per
   # scenario. Each target repeats the generics of its configuration :
   # FuseSoC replaces the parameters list of an inherited target. Generated.
   #---------------------------------------
-  sim_jtag: &sim_jtag
+  _sim_jtag: &sim_jtag
     << : *default
-    description     : Simulation of jtag_bfm_pkg against an IEEE 1149.1 TAP model - build only (scenarios of TESTS_LIST)
+    description     : Simulation of jtag_bfm_pkg against an IEEE 1149.1 TAP model - build only (elaboration, no check), leading _ keeps it out of the CI and of nonreg_sim (scenarios of TESTS_LIST)
     filesets_append :
       - sim_jtag
     toplevel        : tb_jtag
@@ -365,10 +365,10 @@ targets:
       - TCK_PERIOD_NS=30
 
   #---------------------------------------
-  sim_jtag_chain:
+  _sim_jtag_chain:
   #---------------------------------------
     << : *sim_jtag
-    description     : Simulation of jtag_bfm_pkg against a chain of 3 TAP models - build only (scenarios of TESTS_LIST)
+    description     : Simulation of jtag_bfm_pkg against a chain of 3 TAP models - build only (elaboration, no check), leading _ keeps it out of the CI and of nonreg_sim (scenarios of TESTS_LIST)
     parameters      :
       - TESTS_LIST
       - MODEL=chain
@@ -417,12 +417,12 @@ targets:
   #---------------------------------------
   # tb_rbb : compiled once, scenarios chosen at run time (TESTS_LIST,
   # empty : build and elaboration only), chain of the 3 TAP models of
-  # tb_jtag behind a remote_bitbang decoder. sim_rbb (build only) and one
+  # tb_jtag behind a remote_bitbang decoder. _sim_rbb (build only) and one
   # sim_rbb_<test> target per scenario. Generated.
   #---------------------------------------
-  sim_rbb: &sim_rbb
+  _sim_rbb: &sim_rbb
     << : *default
-    description     : Simulation of rbb_bfm_pkg against a remote_bitbang decoder and a chain of 3 TAP models - build only (scenarios of TESTS_LIST)
+    description     : Simulation of rbb_bfm_pkg against a remote_bitbang decoder and a chain of 3 TAP models - build only (elaboration, no check), leading _ keeps it out of the CI and of nonreg_sim (scenarios of TESTS_LIST)
     filesets_append :
       - sim_rbb
     toplevel        : tb_rbb
@@ -601,5 +601,5 @@ provider  :
   user    : deuskane
   repo    : asylum-verification-uvvm
   version : asylum-verification-uvvm-1.4.0
- #version : b4ae03bd1a17a2bc496f7c248c7cff396f99b855
+ #version : ae381606db62576ee510aa223f9315bdbc2affee
 #<PROVIDER_END>
