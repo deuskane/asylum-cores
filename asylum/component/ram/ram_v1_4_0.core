@@ -473,14 +473,14 @@ targets:
   # scenarios chosen at run time (TESTS_LIST, empty : build and
   # elaboration only).
   # Reference configuration : 16x8 bits, synchronous read :
-  # sim_16x8b_sync_read (build only) and one sim_16x8b_sync_read_<test>
+  # _sim_16x8b_sync_read (build only) and one sim_16x8b_sync_read_<test>
   # target per scenario ; the other configurations run the whole list.
   # Each target repeats the generics of its configuration : FuseSoC
   # replaces the parameters list of an inherited target.
   #---------------------------------------
-  sim_16x8b_sync_read: &sim_ram
+  _sim_16x8b_sync_read: &sim_ram
     << : *default
-    description     : All RAMs and sbi_ram, synchronous read (WIDTH=8, DEPTH=16) - build only (scenarios of TESTS_LIST)
+    description     : All RAMs and sbi_ram, synchronous read (WIDTH=8, DEPTH=16) - build only (elaboration, no check), leading _ keeps it out of the CI and of nonreg_sim (scenarios of TESTS_LIST)
     filesets_append :
       - files_sim
     toplevel        : tb_ram
@@ -637,13 +637,13 @@ targets:
   # clock periods and scenarios chosen at run time (CLK0_PERIOD,
   # CLK1_PERIOD in ns, TESTS_LIST).
   # Reference configuration : 16x8 bits, clk0 10 ns, clk1 13 ns
-  # (unrelated clocks) : sim_2rw_2c_16x8b (build only) and one
+  # (unrelated clocks) : _sim_2rw_2c_16x8b (build only) and one
   # sim_2rw_2c_16x8b_<test> target per scenario ; the other
   # configurations run the whole list. Generated.
   #---------------------------------------
-  sim_2rw_2c_16x8b: &sim_ram_2rw_2c
+  _sim_2rw_2c_16x8b: &sim_ram_2rw_2c
     << : *default
-    description     : ram_2rw_2c (WIDTH=8, DEPTH=16), clk0 10 ns, clk1 13 ns - build only (scenarios of TESTS_LIST)
+    description     : ram_2rw_2c (WIDTH=8, DEPTH=16), clk0 10 ns, clk1 13 ns - build only (elaboration, no check), leading _ keeps it out of the CI and of nonreg_sim (scenarios of TESTS_LIST)
     filesets_append :
       - files_sim_2rw_2c
     toplevel        : tb_ram_2rw_2c
@@ -776,12 +776,12 @@ targets:
   # tb_ram_1r1w_2c : compiled once per configuration (WIDTH, DEPTH),
   # clock periods and scenarios chosen at run time. Reference
   # configuration : 16x8 bits, clk0 10 ns, clk1 13 ns (unrelated clocks) :
-  # sim_1r1w_2c_16x8b (build only) and one sim_1r1w_2c_16x8b_<test> target
+  # _sim_1r1w_2c_16x8b (build only) and one sim_1r1w_2c_16x8b_<test> target
   # per scenario ; the other configurations run the whole list. Generated.
   #---------------------------------------
-  sim_1r1w_2c_16x8b: &sim_ram_1r1w_2c
+  _sim_1r1w_2c_16x8b: &sim_ram_1r1w_2c
     << : *default
-    description     : ram_1r1w_2c (WIDTH=8, DEPTH=16), clk0 10 ns, clk1 13 ns - build only (scenarios of TESTS_LIST)
+    description     : ram_1r1w_2c (WIDTH=8, DEPTH=16), clk0 10 ns, clk1 13 ns - build only (elaboration, no check), leading _ keeps it out of the CI and of nonreg_sim (scenarios of TESTS_LIST)
     filesets_append :
       - files_sim_1r1w_2c
     toplevel        : tb_ram_1r1w_2c
@@ -889,12 +889,12 @@ targets:
   #---------------------------------------
   # tb_ram_init : initial content of every RAM (SIM_RANDOM_INIT), 3
   # instances each (2 random, 1 default), nothing written. One
-  # configuration (16x8 bits) : sim_init_16x8b (build only) and one
+  # configuration (16x8 bits) : _sim_init_16x8b (build only) and one
   # sim_init_16x8b_<test> target per scenario.
   #---------------------------------------
-  sim_init_16x8b: &sim_ram_init
+  _sim_init_16x8b: &sim_ram_init
     << : *default
-    description     : Initial content of all RAMs (WIDTH=8, DEPTH=16) - build only (scenarios of TESTS_LIST)
+    description     : Initial content of all RAMs (WIDTH=8, DEPTH=16) - build only (elaboration, no check), leading _ keeps it out of the CI and of nonreg_sim (scenarios of TESTS_LIST)
     filesets_append :
       - files_sim_init
     toplevel        : tb_ram_init
@@ -1012,5 +1012,5 @@ provider  :
   user    : deuskane
   repo    : asylum-component-ram
   version : asylum-component-ram-1.4.0
- #version : 7a9f84a94b8b8d85d856d9ee97083c44f361e1c5
+ #version : 0b5adb7fba2bf20cae38e6d743e02390579e10bf
 #<PROVIDER_END>
