@@ -237,11 +237,11 @@ targets:
   #---------------------------------------
   # tb_I2C : compiled once (one DUT configuration), scenarios chosen at
   # run time (TESTS_LIST, empty : build and elaboration only) ;
-  # sim_i2c (build only) and one sim_i2c_<test> target per scenario
+  # _sim_i2c (build only) and one sim_i2c_<test> target per scenario
   #---------------------------------------
-  sim_i2c: &sim_i2c
+  _sim_i2c: &sim_i2c
     << : *default
-    description     : Simulation of sbi_I2C (tb_I2C) - build only (scenarios of TESTS_LIST)
+    description     : Simulation of sbi_I2C (tb_I2C) - build only (elaboration, no check), leading _ keeps it out of the CI and of nonreg_sim (scenarios of TESTS_LIST)
     filesets_append :
       - sim_basic
     toplevel        : tb_I2C
@@ -497,15 +497,15 @@ targets:
   #---------------------------------------
   # tb_I2C_multi : compiled once per configuration (NB_SLAVE), scenarios
   # chosen at run time (TESTS_LIST, empty : build and elaboration only).
-  # Reference configuration 3 slaves : sim_multi_3 (build only) and one
+  # Reference configuration 3 slaves : _sim_multi_3 (build only) and one
   # sim_multi_3_<test> target per scenario ; the other configurations run
   # the whole list. Each target repeats the generics of its
   # configuration : FuseSoC replaces the parameters list of an inherited
   # target.
   #---------------------------------------
-  sim_multi_3: &sim_multi
+  _sim_multi_3: &sim_multi
     << : *default
-    description     : Simulation of one master and 3 slaves sbi_I2C (tb_I2C_multi) - build only (scenarios of TESTS_LIST)
+    description     : Simulation of one master and 3 slaves sbi_I2C (tb_I2C_multi) - build only (elaboration, no check), leading _ keeps it out of the CI and of nonreg_sim (scenarios of TESTS_LIST)
     filesets_append :
       - sim_multi
     toplevel        : tb_I2C_multi
@@ -666,5 +666,5 @@ provider  :
   user    : deuskane
   repo    : asylum-communication-i2c
   version : asylum-communication-I2C-2.0.0
- #version : 03c4520ce85205df9955c6633f67dcb385f439e0
+ #version : c6c26995f3a4a15c12100b48b2d0fe8f2b8ecb75
 #<PROVIDER_END>
