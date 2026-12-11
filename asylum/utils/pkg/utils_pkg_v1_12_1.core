@@ -339,7 +339,7 @@ targets:
 
   #---------------------------------------
   # tb_ft : ft_enc, ft_dec and ft_dff of one algorithm (FT_ALGO, WIDTH).
-  # Reference configuration USE_ECC 32 bits : build-only base sim_ft_ecc32
+  # Reference configuration USE_ECC 32 bits : build-only base _sim_ft_ecc32
   # and one target per scenario. Every other configuration (sim_ft_none,
   # _parity_odd, _parity_even, _tmr : 4 bits, _ecc4) also has one
   # sim_ft_<config>_<test> target per scenario (generated). Each target
@@ -347,10 +347,10 @@ targets:
   # parameters list of an inherited target.
   #---------------------------------------
   #---------------------------------------
-  sim_ft_ecc32: &sim_ft
+  _sim_ft_ecc32: &sim_ft
   #---------------------------------------
     << : *sim
-    description     : tb_ft, USE_ECC, 32 bits - build only (scenarios of TESTS_LIST)
+    description     : tb_ft, USE_ECC, 32 bits - build only (elaboration, no check), leading _ keeps it out of the CI and of nonreg_sim (scenarios of TESTS_LIST)
     filesets_append :
       - sim_ft
     toplevel        : tb_ft_cfg
@@ -960,13 +960,14 @@ targets:
       - WIDTH=4
 
   #---------------------------------------
-  # tb_pkg : functions of the packages, one target per scenario
+  # tb_pkg : functions of the packages, build-only base _sim_pkg and one
+  # target per scenario
   #---------------------------------------
   #---------------------------------------
-  sim_pkg: &sim_pkg
+  _sim_pkg: &sim_pkg
   #---------------------------------------
     << : *sim
-    description     : tb_pkg - build only (scenarios of TESTS_LIST)
+    description     : tb_pkg - build only (elaboration, no check), leading _ keeps it out of the CI and of nonreg_sim (scenarios of TESTS_LIST)
     filesets_append :
       - sim_pkg
     toplevel        : tb_pkg
@@ -1147,5 +1148,5 @@ provider  :
   user    : deuskane
   repo    : asylum-utils-pkg
   version : asylum-utils-pkg-1.12.1
- #version : 5b5695142792e235a292e2b024520be39dc4d677
+ #version : 38c7034e540ae818c353f7bf4779ca384fc6a711
 #<PROVIDER_END>
