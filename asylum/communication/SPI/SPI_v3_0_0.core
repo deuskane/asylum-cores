@@ -271,14 +271,14 @@ targets:
   # SLAVE_TV_NS), scenarios chosen at run time (TESTS_LIST, empty :
   # build and elaboration only).
   # Reference configuration : default generics (sampling on the sample
-  # edge) : sim_basic (build only) and one sim_basic_<test> target per
+  # edge) : _sim_basic (build only) and one sim_basic_<test> target per
   # scenario ; sim_basic_late runs the whole list. Each target repeats
   # the generics of its configuration : FuseSoC replaces the parameters
   # list of an inherited target.
   #---------------------------------------
-  sim_basic: &sim_basic
+  _sim_basic: &sim_basic
     << : *default
-    description     : Simulation of sbi_SPI with the SPI slave model of the bench (UVVM) - build only (scenarios of TESTS_LIST)
+    description     : Simulation of sbi_SPI with the SPI slave model of the bench (UVVM) - build only (elaboration, no check), leading _ keeps it out of the CI and of nonreg_sim (scenarios of TESTS_LIST)
     filesets_append :
       - sim_basic
     toplevel        : tb_SPI
@@ -508,13 +508,13 @@ targets:
   # scenarios chosen at run time (TESTS_LIST, empty : build and
   # elaboration only).
   # Reference configuration s25fl512s (the only model with the dual and
-  # quad scenarios) : sim_s25fl512s (build only) and one
+  # quad scenarios) : _sim_s25fl512s (build only) and one
   # sim_s25fl512s_<test> target per scenario ; the other models run
   # the scenarios they support (read, fast_read).
   #---------------------------------------
-  sim_s25fl512s: &sim_models
+  _sim_s25fl512s: &sim_models
     << : *default
-    description     : Simulation of sbi_SPI with the s25fl512s flash model - build only (scenarios of TESTS_LIST)
+    description     : Simulation of sbi_SPI with the s25fl512s flash model - build only (elaboration, no check), leading _ keeps it out of the CI and of nonreg_sim (scenarios of TESTS_LIST)
     filesets_append :
       - models
     toplevel        : tb
@@ -753,5 +753,5 @@ provider  :
   user    : deuskane
   repo    : asylum-communication-spi
   version : asylum-communication-SPI-3.0.0
- #version : bd523673a88e21d9547485525e383c3a9f30431c
+ #version : 468c03686b67f24c008158f9fa5b48718d2ca4ad
 #<PROVIDER_END>
