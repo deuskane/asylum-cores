@@ -285,15 +285,15 @@ targets:
   # tb_GPIO (sim/gpio) : compiled once per configuration (DATA_OE_INIT),
   # scenarios chosen at run time (TESTS_LIST, empty : build and
   # elaboration only). Reference configuration DATA_OE_INIT = 0 (every
-  # line input after reset) : sim_gpio (build only) and one
+  # line input after reset) : _sim_gpio (build only) and one
   # sim_gpio_<test> target per scenario ; sim_gpio_led (DATA_OE_INIT =
   # 0xFF, every line output after reset) runs the whole list. Each target
   # repeats the generics of its configuration : FuseSoC replaces the
   # parameters list of an inherited target.
   #---------------------------------------
-  sim_gpio: &sim_gpio
+  _sim_gpio: &sim_gpio
     << : *default
-    description     : Simulation of sbi_GPIO (UVVM), compared with GPIO_v1 - build only (scenarios of TESTS_LIST)
+    description     : Simulation of sbi_GPIO (UVVM), compared with GPIO_v1 - build only (elaboration, no check), leading _ keeps it out of the CI and of nonreg_sim (scenarios of TESTS_LIST)
     filesets_append :
       - sim_gpio
     toplevel        : tb_GPIO
@@ -379,14 +379,14 @@ targets:
   # DATA_OE_INIT, IRQ_POSEDGE, IRQ_NEGEDGE), scenarios chosen at run time.
   # Reference configuration 4 lines, line 0 no interrupt, 1 rising, 2
   # falling, 3 both edges, lines 1 and 2 output after reset (DATA_OE_INIT
-  # not uniform) : sim_gpio_irq (build only) and one
+  # not uniform) : _sim_gpio_irq (build only) and one
   # sim_gpio_irq_<test> target per scenario ; sim_gpio_irq_default (8
   # lines, both edges, PicoSoC switches) and sim_gpio_irq_led (8 lines
   # output, no interrupt) run the list of their scenarios.
   #---------------------------------------
-  sim_gpio_irq: &sim_gpio_irq
+  _sim_gpio_irq: &sim_gpio_irq
     << : *default
-    description     : Simulation of sbi_GPIO_irq (UVVM) - build only (scenarios of TESTS_LIST)
+    description     : Simulation of sbi_GPIO_irq (UVVM) - build only (elaboration, no check), leading _ keeps it out of the CI and of nonreg_sim (scenarios of TESTS_LIST)
     filesets_append :
       - sim_gpio_irq
     toplevel        : tb_GPIO_irq
@@ -600,5 +600,5 @@ provider  :
   user    : deuskane
   repo    : asylum-component-gpio
   version : asylum-component-GPIO-2.2.0
- #version : 5e01bae91e6106b474992c791fa8d14109c44e8d
+ #version : 19ca976a522d9c74605f1cb9ab13b01bfde6342c
 #<PROVIDER_END>
