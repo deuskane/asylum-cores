@@ -284,16 +284,16 @@ targets:
   # tb_sbi_icn (sim/icn) : compiled once per configuration, scenarios
   # chosen at run time (TESTS_LIST, empty : build and elaboration only).
   # Reference configuration sim_soc (fix, or, external default slave,
-  # wait states : every scenario applies) : sim_soc (build only) and one
+  # wait states : every scenario applies) : _sim_soc (build only) and one
   # sim_soc_<test> target per scenario ; sim_basic, sim_pipe and
   # sim_one_hot run the whole list (abort needs wait states and no
   # sbi_pipe on the master ports : not in sim_basic and sim_pipe). Each
   # target repeats the generics of its configuration : FuseSoC replaces
   # the parameters list of an inherited target.
   #---------------------------------------
-  sim_soc: &sim_soc
+  _sim_soc: &sim_soc
     << : *default
-    description     : Simulation of sbi_icn (UVVM), SoC configuration (fix, or, external default slave, 2 wait states per target index) - build only (scenarios of TESTS_LIST)
+    description     : Simulation of sbi_icn (UVVM), SoC configuration (fix, or, external default slave, 2 wait states per target index) - build only (elaboration, no check), leading _ keeps it out of the CI and of nonreg_sim (scenarios of TESTS_LIST)
     filesets_append :
       - sim_icn
     toplevel        : tb_sbi_icn
@@ -588,5 +588,5 @@ provider  :
   user    : deuskane
   repo    : asylum-infrastructure_icn
   version : asylum-infrastructure-icn-1.4.0
- #version : 854268064415bd02fe829191b4d1d5a4d75bab9a
+ #version : 1c1d1f6ebd179d1e2bc12c8ff5a6c92e58b9f70a
 #<PROVIDER_END>
