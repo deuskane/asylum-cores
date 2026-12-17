@@ -1017,5 +1017,5 @@ provider  :
   user    : deuskane
   repo    : asylum-utils-generators
   version : asylum-utils-generators-2.12.0
- #version : a32b3ee39e05f7cedb6228ac038e1a0cd3022f08
+ #version : 1f78e816caf5a4808951e441ac3525d3a9a44f80
 #<PROVIDER_END>
