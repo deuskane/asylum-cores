@@ -647,15 +647,16 @@ targets:
       - INIT=10100101
 
   #---------------------------------------
-  # Synthesis : -Wall analysis, then Yosys with the GHDL plugin : size on
-  # Xilinx Artix-7 (LUT, FF, BRAM, DSP) and area on sky130 of one building
-  # block, same configurations as lint_ghdl_synth_<block>_<config>.
+  # Synthesis : -Wall analysis, then Yosys with the GHDL plugin : one
+  # building block in sky130 and on Lattice ECP5, each with the objectives
+  # area and speed (area and maximum frequency of the same netlist : OpenSTA,
+  # nextpnr-ecp5), same configurations as lint_ghdl_synth_<block>_<config>.
   # The pre_run hook (yosys_synth.sh of asylum:utils:yosys_synth) adds
   # yosys_synth.mk to the edalize Makefile.
   #---------------------------------------
   syn_csr_reg_rw : &syn
     << : *lint_ghdl
-    description     : Synthesis (Artix-7, sky130) of csr_reg (csr_reg_wrapper), rw, 8 bits
+    description     : Synthesis (sky130, ECP5) of csr_reg (csr_reg_wrapper), rw, 8 bits
     toplevel        : asylum.csr_reg_wrapper
     parameters      :
       - WIDTH=8
@@ -671,7 +672,7 @@ targets:
   syn_csr_reg_rw_wait_state :
   #---------------------------------------
     << : *syn
-    description     : Synthesis (Artix-7, sky130) of csr_reg (csr_reg_wrapper), rw, 8 bits, 2 read and 3 write wait states
+    description     : Synthesis (sky130, ECP5) of csr_reg (csr_reg_wrapper), rw, 8 bits, 2 read and 3 write wait states
     toplevel        : asylum.csr_reg_wrapper
     parameters      :
       - WIDTH=8
@@ -683,7 +684,7 @@ targets:
   syn_csr_ext :
   #---------------------------------------
     << : *syn
-    description     : Synthesis (Artix-7, sky130) of csr_ext, 8 bits
+    description     : Synthesis (sky130, ECP5) of csr_ext, 8 bits
     toplevel        : asylum.csr_ext
     parameters      :
       - WIDTH=8
@@ -692,7 +693,7 @@ targets:
   syn_csr_fifo_blocking :
   #---------------------------------------
     << : *syn
-    description     : Synthesis (Artix-7, sky130) of csr_fifo, 8 bits, FIFOs of depth 4 / 4, blocking read and write
+    description     : Synthesis (sky130, ECP5) of csr_fifo, 8 bits, FIFOs of depth 4 / 4, blocking read and write
     toplevel        : asylum.csr_fifo
     parameters      :
       - WIDTH=8
@@ -704,7 +705,7 @@ targets:
   syn_csr_fifo_nonblocking :
   #---------------------------------------
     << : *syn
-    description     : Synthesis (Artix-7, sky130) of csr_fifo, 8 bits, FIFOs of depth 2 / 8, non-blocking write
+    description     : Synthesis (sky130, ECP5) of csr_fifo, 8 bits, FIFOs of depth 2 / 8, non-blocking write
     toplevel        : asylum.csr_fifo
     parameters      :
       - WIDTH=8
@@ -716,7 +717,7 @@ targets:
   syn_sbi2mem :
   #---------------------------------------
     << : *syn
-    description     : Synthesis (Artix-7, sky130) of sbi2mem (sbi2mem_wrapper), 8-bit address and data
+    description     : Synthesis (sky130, ECP5) of sbi2mem (sbi2mem_wrapper), 8-bit address and data
     toplevel        : asylum.sbi2mem_wrapper
     parameters      : []
 
@@ -724,7 +725,7 @@ targets:
   syn_pbi2mem :
   #---------------------------------------
     << : *syn
-    description     : Synthesis (Artix-7, sky130) of pbi2mem (pbi2mem_wrapper), 8-bit address and data
+    description     : Synthesis (sky130, ECP5) of pbi2mem (pbi2mem_wrapper), 8-bit address and data
     toplevel        : asylum.pbi2mem_wrapper
     parameters      : []
 
@@ -732,7 +733,7 @@ targets:
   syn_apb2mem :
   #---------------------------------------
     << : *syn
-    description     : Synthesis (Artix-7, sky130) of apb2mem, 8-bit address, 32-bit data
+    description     : Synthesis (sky130, ECP5) of apb2mem, 8-bit address, 32-bit data
     toplevel        : asylum.apb2mem
     parameters      : []
 
@@ -740,7 +741,7 @@ targets:
   syn_axi4lite2mem :
   #---------------------------------------
     << : *syn
-    description     : Synthesis (Artix-7, sky130) of axi4lite2mem, 8-bit address, 32-bit data
+    description     : Synthesis (sky130, ECP5) of axi4lite2mem, 8-bit address, 32-bit data
     toplevel        : asylum.axi4lite2mem
     parameters      : []
 
@@ -1017,5 +1018,5 @@ provider  :
   user    : deuskane
   repo    : asylum-utils-generators
   version : asylum-utils-generators-2.12.0
- #version : 5e8b1dd5bd4b05d7b5ac8f6f2c25ab6d3533be2d
+ #version : a3510010d4fd8b51261ab91945bf7c49f0e6b581
 #<PROVIDER_END>
