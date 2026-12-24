@@ -53,5 +53,5 @@ provider  :
   user    : deuskane
   repo    : asylum-utils-generators
   version : asylum-utils-ghdl_synth-1.0.0
- #version : a3510010d4fd8b51261ab91945bf7c49f0e6b581
+ #version : a05bf4c8c17651f3144084a0dc6ec99f9ba4a239
 #<PROVIDER_END>
