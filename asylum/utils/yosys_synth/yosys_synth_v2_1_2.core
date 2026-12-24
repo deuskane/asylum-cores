@@ -1,0 +1,88 @@
+CAPI=2:
+
+#-----------------------------------------------------------------------------
+# Title      : Yosys synthesis Core file
+# Project    : Asylum
+#-----------------------------------------------------------------------------
+# File       : yosys_synth.core
+# Author     : mrosiere
+#-----------------------------------------------------------------------------
+# Description: yosys_synth.sh / yosys_synth.mk / yosys_synth.py (pre_run hook
+#              of the syn_* targets) : Yosys with the GHDL plugin, area and
+#              maximum frequency on sky130_fd_sc_hd (OpenSTA) and on Lattice
+#              ECP5 (nextpnr-ecp5), each for an area and a speed objective.
+#              Without any dependency, as asylum:utils:ghdl_synth.
+#-----------------------------------------------------------------------------
+# Copyright (c) 2026
+#-----------------------------------------------------------------------------
+# Revisions  :
+# Date        Version  Author   Description
+# 2026-11-20  1.0.0    mrosiere Created
+# 2026-11-21  1.0.1    mrosiere xc7 : merge identical cells (opt_merge -share_all)
+# 2026-11-23  1.1.0    mrosiere Pads : logic that drives a tristate pad counted
+#                               (inout of component instances), xc7 TBUF
+# 2026-11-27  1.1.1    mrosiere Memories written on two clocks : PRIORITY_MASK of
+#                               the write ports cleared after the GHDL import
+#                               (Yosys 0.33 asserts on ports of different clocks),
+#                               asic cells of unknown area listed
+# 2026-12-17  1.1.2    mrosiere Attribute keep of a register signal applied to
+#                               its flip-flops : the copies of a TMR register
+#                               are not merged (issue #42)
+# 2026-12-19  1.1.3    mrosiere asic : best of N ABC scripts (ASIC_ABC_SCRIPTS :
+#                               default, nfr, amap, amap2), the smallest area
+# 2026-12-21  2.0.0    mrosiere Objectives area and speed, each with its area and
+#                               its maximum frequency : asic (OpenSTA,
+#                               yosys_sta.tcl) and ecp5 (nextpnr-ecp5 out of
+#                               context, best of 4 seeds), the toplevel between
+#                               registers (yosys_io.py), its cells alone, one
+#                               buffer per flip-flop pin of the nets of many
+#                               loads (yosys_ffbuf.py) ; xc7 removed (no maximum
+#                               frequency)
+# 2026-12-22  2.1.0    mrosiere SYN_CLOCK_INT : maximum frequency of an internal
+#                               clock of the toplevel (a divided clock) ;
+#                               yosys_synth_ip.mk : variables of the IP
+# 2026-12-23  2.1.1    mrosiere asic : the ABC mappings in parallel
+#                               (ASIC_ABC_JOBS, 4 at the same time), same figures
+# 2026-12-24  2.1.2    mrosiere asic : a toplevel without any cell nor path (a
+#                               wire from the clock) no longer stops the summary
+#-----------------------------------------------------------------------------
+
+name       : asylum:utils:yosys_synth:2.1.2
+description: Yosys synthesis (area and Fmax, sky130 and ECP5) of the syn_* targets
+
+#=========================================
+filesets:
+#=========================================
+
+  #---------------------------------------
+  files_yosys:
+  #---------------------------------------
+    files:
+      - tools/yosys/yosys_synth.sh : {file_type : user, copyto : yosys_synth.sh}
+      - tools/yosys/yosys_synth.mk : {file_type : user, copyto : yosys_synth.mk}
+      - tools/yosys/yosys_synth.py : {file_type : user, copyto : yosys_synth.py}
+      - tools/yosys/yosys_io.py    : {file_type : user, copyto : yosys_io.py}
+      - tools/yosys/yosys_ffbuf.py : {file_type : user, copyto : yosys_ffbuf.py}
+      - tools/yosys/yosys_sta.tcl  : {file_type : user, copyto : yosys_sta.tcl}
+    file_type : user
+
+#=========================================
+targets:
+#=========================================
+
+  #---------------------------------------
+  default:
+  #---------------------------------------
+    description     : Default Target
+    filesets        :
+      - "tool_ghdl?(files_yosys)"
+
+# Next lines is a pragma, don't modify
+#<PROVIDER_BEGIN>
+provider  :
+  name    : github
+  user    : deuskane
+  repo    : asylum-utils-generators
+  version : asylum-utils-yosys_synth-2.1.2
+ #version : 2a34c2c920f568b3c433da1e9406e53bf48f5441
+#<PROVIDER_END>
